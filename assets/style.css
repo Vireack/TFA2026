@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shrikhand&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bebas Neue', cursive;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.slide {
+    width: 100%;
+    min-height: 100vh;
+}
+
+#home {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+}
+
+header{
+    grid-column: 1 / span 12;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav{
+    width: 60%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+header nav ul{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    list-style:none;
+}
+
+header nav ul li a{
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Bebas Neue', cursive;
+    font-weight: 600;
+}
+
+#burger{
+    width: 50px;
+    height: 40px;
+    position: fixed;
+    z-index: 100;
+    display: none;
+    top: 15px;
+    right: 15px;
+}
+
+#burger .bar{
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    transition: all 0.5s;
+}
+
+#burger .bar:nth-child(1)
+{
+    top: 0;
+    width: 100%;
+}
+
+#burger .bar:nth-child(2)
+{
+    top: 50%;
+    width: 70%;
+    transform: translateY(-50%);
+}
+
+#burger .bar:nth-child(3)
+{
+    top: 100%;
+    transform: translateY(-100%);
+    width: 45%;
+}
+
+#burger.open .bar:nth-child(1)
+{
+    top: 50%;
+    width: 100%;
+    background-color: #c8f542;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+#burger.open .bar:nth-child(2)
+{
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
+}
+
+#burger.open .bar:nth-child(3)
+{
+    top: 50%;
+    width: 100%;
+    background-color: #c8f542;
+    transform: translateY(-50%) rotate(-45deg);
+}
+
+#menu-mobile{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #222222;
+    position: fixed;
+    top: 0;
+    left: 100%;
+    z-index: 99;
+    width: 100%;
+    height: 100vh;
+    transition: all 0.8s;
+}
+
+#menu-mobile.open{
+    left: 0;
+}
+
+#menu-mobile nav ul{
+    list-style: none;
+}
+#menu-mobile nav ul li{
+    margin-bottom: 25px;
+}
+#menu-mobile nav ul li a{
+    text-decoration: none;
+    color: white;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 25px;
+}
+
+#logo {
+    color: #ffffff;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    font-size: 25px;
+}
+
+nav {
+    font-size: 20px;
+    grid-column: 9 / span 4;
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    width: 100%;
+}
+
+nav ul li {
+    flex: 1;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.back-video {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.background-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#name {
+    margin-left: 20px;
+    color: #ffffff;
+    grid-column: 1 / span 2;
+    grid-row: 3 / span 8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#name .title{
+    transform: rotate(-90deg) translateY(-50%);
+}
+
+#name h1{
+    font-size: 100px;
+    white-space: nowrap;
+}
+#name h2{
+    font-size: x-large;
+}
+
+#pres {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+}
+
+#pres .gauche {
+    background: #121212;
+    color: #ffffff;
+    display: flex;
+}
+#pres .btn{
+    background-color: #000000;
+    color: #ffffff;
+    display: block;
+    width: fit-content;
+    padding: 6px 15px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    text-decoration: none;
+    margin: 15px auto;
+    cursor: pointer;
+}
+
+#container-video{
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    z-index: 10;
+    transition: left 0.5s;
+}
+
+#container-video.open{
+    left: 0;
+}
+
+#video-fond{
+    position: absolute;
+    inset: 0;
+}
+
+#video-fond video{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+}
+
+#close-video{
+    position: absolute;
+    width: fit-content;
+    padding: 5px 15px;
+    font-family: 'Bebas Neue', cursive;
+    background-color: #fd0101;
+    z-index: 11;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+#pres .droite {
+    background: url('../images/geertkoop.png') center/cover;
+}
+
+.content {
+    width: 80%;
+    margin: auto;
+
+}
+
+#pres .content{
+    transform: translateY(-100px);
+}
+
+.content h1 {
+    margin-bottom: 30px;
+}
+
+.content p + p {
+    margin-top: 20px;
+}
+
+#galerie {
+    background: #f5f2f2;
+
+}
+
+#galerie .title {
+    margin-left: 100px;
+}
+
+#contact {
+    background: #fff;
+}
